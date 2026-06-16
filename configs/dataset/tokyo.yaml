@@ -1,0 +1,15 @@
+# Client dataset: Tokyo (mixed urban morphology).
+name: tokyo
+file: tokyo.csv
+role: client
+label_column: nlos
+features:
+  - cn0
+  - elevation
+  - azimuth
+  - pseudorange_residual
+  - doppler
+  - cn0_rate
+  - pseudorange_std
+  - pseudorange_rate_consistency
+  - pdop

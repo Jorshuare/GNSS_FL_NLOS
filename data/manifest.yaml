@@ -1,0 +1,25 @@
+# Dataset versioning — single source of truth (ARCHITECTURE.md §1.3).
+# Filled in during Phase B0/B1 once the processed files are finalised. Invariant tests
+# (Phase B1) verify each file's SHA-256 and row count against this manifest, so a silent
+# data swap fails loudly. Promote to DVC when datasets grow (full paper adds GREAT + campus).
+datasets:
+  hong_kong:
+    file: hong_kong.csv
+    sha256: TBD
+    rows: TBD
+    source: "processed Hong Kong urban-canyon GNSS dataset"
+  tokyo:
+    file: tokyo.csv
+    sha256: TBD
+    rows: TBD
+    source: "processed Tokyo GNSS dataset"
+  xu:
+    file: xu.csv
+    sha256: TBD
+    rows: TBD
+    source: "reproduced Xu et al. dataset"
+  campus_holdout:
+    file: campus.csv
+    sha256: TBD
+    rows: TBD
+    source: "Hangzhou campus — held-out generalisation set (not a training client)"

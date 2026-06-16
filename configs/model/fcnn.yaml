@@ -1,0 +1,7 @@
+# FCNN baseline: 9 -> 128 -> 128 -> 64 -> 2, ReLU + dropout. Treats features independently.
+name: fcnn
+_target_: gnss_fl.models.fcnn.FCNN
+in_features: 9
+hidden_dims: [128, 128, 64]
+dropout: 0.30
+num_classes: 2

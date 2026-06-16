@@ -1,0 +1,15 @@
+# Client dataset: Xu et al. (reproduced reference dataset).
+name: xu
+file: xu.csv
+role: client
+label_column: nlos
+features:
+  - cn0
+  - elevation
+  - azimuth
+  - pseudorange_residual
+  - doppler
+  - cn0_rate
+  - pseudorange_std
+  - pseudorange_rate_consistency
+  - pdop

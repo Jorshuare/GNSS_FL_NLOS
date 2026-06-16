@@ -1,0 +1,11 @@
+# @package _global_
+# Config 3 — FCNN centralised cross-city baseline: train HK only, test Tokyo (no FL).
+defaults:
+  - override /model: fcnn
+  - override /strategy: fedavg
+
+experiment_name: fcnn_crosscity
+protocol: crosscity
+train_client: hong_kong
+test_client: tokyo
+crosscity_epochs: 20

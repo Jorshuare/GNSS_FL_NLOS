@@ -1,0 +1,17 @@
+# Client dataset: Hong Kong (dense urban canyon — expected high NLOS ratio).
+name: hong_kong
+file: hong_kong.csv          # resolved under ${paths.data_dir}
+role: client                 # client | holdout
+label_column: nlos           # 1 = NLOS, 0 = LOS  (polarity pinned by tests)
+# The agreed nine-feature contract (see src/gnss_fl/data/schema.py). Names are the
+# canonical post-alignment names; per-dataset renaming happens in the loader.
+features:
+  - cn0
+  - elevation
+  - azimuth
+  - pseudorange_residual
+  - doppler
+  - cn0_rate
+  - pseudorange_std
+  - pseudorange_rate_consistency
+  - pdop

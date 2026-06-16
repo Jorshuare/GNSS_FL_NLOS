@@ -1,0 +1,51 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gnss_fl"
+version = "0.1.0"
+description = "Federated learning for GNSS NLOS detection — FCNN vs FT-Transformer across heterogeneous cities."
+readme = "README.md"
+requires-python = ">=3.10,<3.14"   # Hydra 1.3's argparse is incompatible with 3.14; Kaggle uses 3.11
+license = { text = "MIT" }
+authors = [{ name = "Joshua Ogunlade Oluwaseun" }]
+keywords = ["federated-learning", "GNSS", "NLOS", "FT-Transformer", "FedAvg"]
+
+# Core runtime dependencies. Versions are floored, then frozen in requirements.lock.
+dependencies = [
+    "numpy>=1.26",
+    "pandas>=2.1",
+    "scikit-learn>=1.4",
+    "scipy>=1.11",
+    "torch>=2.2",
+    "hydra-core>=1.3",
+    "omegaconf>=2.3",
+    "matplotlib>=3.8",
+    "seaborn>=0.13",
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+# Installed on Kaggle at the top of a session (Phase B0).
+analysis = ["shap>=0.45", "umap-learn>=0.5"]
+# Local dev only — not needed on Kaggle.
+dev = ["pytest>=8.0", "ruff>=0.4", "black>=24.0", "pre-commit>=3.7"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W", "UP", "B"]
+
+[tool.black]
+line-length = 100
+target-version = ["py310"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

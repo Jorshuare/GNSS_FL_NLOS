@@ -1,0 +1,16 @@
+# Hangzhou campus: NOT a training client (label uncertainty). Fully held-out
+# generalisation test set — the global model is evaluated on it after training.
+name: campus_holdout
+file: campus.csv
+role: holdout
+label_column: nlos
+features:
+  - cn0
+  - elevation
+  - azimuth
+  - pseudorange_residual
+  - doppler
+  - cn0_rate
+  - pseudorange_std
+  - pseudorange_rate_consistency
+  - pdop

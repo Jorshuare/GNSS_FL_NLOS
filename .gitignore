@@ -1,0 +1,43 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+.env
+
+# Tooling caches
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+
+# Hydra / experiment outputs (not the canonical results/)
+outputs/
+!outputs/.gitkeep
+multirun/
+
+# Data — processed files are pulled from the Kaggle dataset, never committed
+data/processed/*
+!data/processed/.gitkeep
+
+# Model checkpoints / large binaries
+*.pt
+*.pth
+*.ckpt
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/
+
+# Extraction scratch
+_docx_extract/
+_clean*.txt
+
+# Private / internal project docs — kept local, not pushed to the public repo
+CLAUDE.md
+*.docx

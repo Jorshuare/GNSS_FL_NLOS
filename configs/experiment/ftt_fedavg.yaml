@@ -1,0 +1,9 @@
+# @package _global_
+# Config 2 — FT-Transformer under FedAvg across the three clients (proposed).
+defaults:
+  - override /model: ft_transformer
+  - override /strategy: fedavg
+
+experiment_name: ftt_fedavg
+protocol: fedavg
+clients: [hong_kong, tokyo, xu]

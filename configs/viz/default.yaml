@@ -1,0 +1,12 @@
+# Single source of truth for figure styling (see src/gnss_fl/viz/plotting.py).
+style_sheet: gnss_fl/viz/style.mplstyle   # packaged mplstyle
+dpi: 300
+formats: [pdf, png]                        # pdf = vector for the paper; png = preview
+# Colourblind-safe palette; keys are stable identifiers used across all figures.
+palette:
+  fcnn: "#0072B2"            # blue
+  ft_transformer: "#D55E00"  # vermilion
+  hong_kong: "#009E73"       # green
+  tokyo: "#CC79A7"           # pink
+  xu: "#E69F00"              # orange
+  campus: "#56B4E9"          # sky blue

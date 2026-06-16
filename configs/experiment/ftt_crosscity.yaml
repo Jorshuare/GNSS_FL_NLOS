@@ -1,0 +1,11 @@
+# @package _global_
+# Config 4 — FT-Transformer centralised cross-city baseline: train HK only, test Tokyo.
+defaults:
+  - override /model: ft_transformer
+  - override /strategy: fedavg
+
+experiment_name: ftt_crosscity
+protocol: crosscity
+train_client: hong_kong
+test_client: tokyo
+crosscity_epochs: 20

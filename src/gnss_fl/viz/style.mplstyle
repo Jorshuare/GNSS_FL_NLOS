@@ -1,0 +1,22 @@
+# Single source of truth for publication figure styling (Phase B6).
+figure.dpi: 300
+savefig.dpi: 300
+savefig.bbox: tight
+figure.figsize: 6.0, 4.0
+
+font.family: serif
+font.size: 10
+axes.titlesize: 11
+axes.labelsize: 10
+legend.fontsize: 9
+xtick.labelsize: 9
+ytick.labelsize: 9
+
+axes.spines.top: False
+axes.spines.right: False
+axes.grid: True
+grid.alpha: 0.3
+grid.linewidth: 0.5
+
+lines.linewidth: 1.8
+legend.frameon: False

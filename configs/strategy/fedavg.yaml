@@ -1,0 +1,12 @@
+# FedAvg: sample-count weighted averaging of client weights each round.
+# Flower-shaped strategy (see src/gnss_fl/federated/strategy.py).
+name: fedavg
+_target_: gnss_fl.federated.strategy.FedAvg
+num_rounds: 50
+local_epochs: 1            # E=1 — keep low under non-IID to avoid weight divergence
+batch_size: 32
+learning_rate: 0.001       # drop to 0.0001 if FT-Transformer diverges
+grad_clip_norm: 1.0        # non-negotiable for heterogeneous FL stability
+class_weighted_loss: true  # inverse-frequency weights for NLOS imbalance
+eval_every: 1              # evaluate global model on the global test set each round
+checkpoint_every: 10       # resumable on Kaggle (12h session cap)
