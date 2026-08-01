@@ -5,8 +5,7 @@ GNSS **NLOS detection** under **federated learning** across heterogeneous cities
 Xu et al.)? This repository is the prototype that answers that question end to end.
 
 > **Status:** scaffolding. Architecture is finalized; experiment phases not yet implemented.
-> See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the design and [CLAUDE.md](CLAUDE.md) for the
-> phased method. The live work pointer is [next_step.md](next_step.md).
+
 
 ## Install
 
@@ -15,7 +14,7 @@ Xu et al.)? This repository is the prototype that answers that question end to e
 pip install -e ".[dev]"
 
 # On Kaggle (training) — from the public GitHub repo, plus the analysis extras
-pip install "gnss_fl[analysis] @ git+https://github.com/<user>/gnss-fl.git"
+pip install "gnss_fl[analysis] @ git+https://github.com/Jorshuare/GNSS_FL_NLOS.git"
 ```
 
 ## Layout
@@ -30,6 +29,22 @@ pip install "gnss_fl[analysis] @ git+https://github.com/<user>/gnss-fl.git"
 | `reports/` | Per-phase reports |
 | `paper/` | LaTeX; figures/tables generated from `results/` |
 | `tests/` | Invariant + logic tests (run in CI, CPU-only) |
+
+## Data sources
+
+Raw GNSS data is **not** committed (see `.gitignore`); download it from the original sources and
+place it under `data/`. Processed feature tables are produced by the pipeline (see
+[docs/DATA_PIPELINE.md](docs/DATA_PIPELINE.md)).
+
+| Client | Dataset | Source |
+|---|---|---|
+| Hong Kong | UrbanNav-HK-Medium-Urban-1 (RINEX + SPAN-CPT ground truth + skymask) | [IPNL-POLYU/UrbanNavDataset](https://github.com/IPNL-POLYU/UrbanNavDataset) |
+| Tokyo | UrbanNav-Tokyo (Odaiba, Shinjuku) | [IPNL-POLYU/UrbanNavDataset](https://github.com/IPNL-POLYU/UrbanNavDataset) |
+| Xu et al. | Kaggle GNSS LOS/NLOS classification | [kaggle.com/competitions/gnss-classification](https://www.kaggle.com/competitions/gnss-classification) |
+
+> **UrbanNav citation:** Hsu, Kubo, Wen, Chen, Liu, Suzuki, Meguro, *"UrbanNav: An Open-Sourced
+> Multisensory Dataset for Benchmarking Positioning Algorithms Designed for Urban Areas,"* ION GNSS+ 2021.
+> Processing uses [RTKLIB](http://www.rtklib.com/) (via `pyrtklib`), matching how the data was generated.
 
 ## Reproduce
 

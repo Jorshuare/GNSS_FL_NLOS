@@ -20,9 +20,14 @@ outputs/
 !outputs/.gitkeep
 multirun/
 
-# Data — processed files are pulled from the Kaggle dataset, never committed
-data/processed/*
-!data/processed/.gitkeep
+# Data — NOTHING under data/ is committed (raw RINEX, ground truth, skymasks — some are
+# hundreds of MB). Only data/manifest.yaml (hashes + provenance) and the processed/.gitkeep
+# are tracked. This blanket rule covers every subfolder and file type.
+/data/*
+!/data/manifest.yaml
+!/data/processed
+/data/processed/*
+!/data/processed/.gitkeep
 
 # Model checkpoints / large binaries
 *.pt

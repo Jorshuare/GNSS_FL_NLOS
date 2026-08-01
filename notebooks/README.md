@@ -9,7 +9,7 @@ The Kaggle training notebook is a thin runner:
 
 ```python
 # 1. install the package + analysis extras from the public GitHub repo
-!pip install "gnss_fl[analysis] @ git+https://github.com/<user>/gnss-fl.git"
+!pip install "gnss_fl[analysis] @ git+https://github.com/Jorshuare/GNSS_FL_NLOS.git"
 
 # 2. point at the uploaded Kaggle dataset and run a config
 import os
@@ -18,7 +18,7 @@ os.environ["GNSS_DATA_DIR"] = "/kaggle/input/<your-dataset-slug>"
 from hydra import compose, initialize_config_dir
 from gnss_fl.run import run
 
-with initialize_config_dir(config_dir="/kaggle/working/gnss-fl/configs", version_base=None):
+with initialize_config_dir(config_dir="/kaggle/working/GNSS_FL_NLOS/configs", version_base=None):
     cfg = compose(config_name="config", overrides=["experiment=ftt_fedavg", "seed=42"])
     run(cfg)
 

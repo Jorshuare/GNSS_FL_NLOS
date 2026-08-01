@@ -1,0 +1,24 @@
+# Data-engineering pipeline config (Phase BD). RTKLIB/pyrtklib processing of one RINEX sequence.
+# Stage 1 (solve): RINEX -> position (.pos.csv) + per-satellite raw table (.sat.csv).
+# Stage 2 (features): per-sat raw -> model-ready feature table (.features.csv).
+
+# Input RINEX files (under ${data_dir}; set per run on the CLI).
+data_dir: ${oc.env:GNSS_DATA_DIR,data}
+obs_file: urbanNav_Medium/UrbanNav-HK-Medium-Urban-1.ublox.f9p.obs
+nav_file: urbanNav_Medium/BRDC00IGS_R_20211370000_01D_MN.rnx
+sequence: hk_medium_ublox_f9p          # output basename
+
+# RTKLIB single-point positioning options.
+positioning:
+  mode: single                          # SPP
+  constellations: [gps, glonass, galileo, qzss, beidou]
+  elevation_mask_deg: 10.0
+
+# Stage 2 feature-engineering options.
+features:
+  cn0_rate_max_gap_s: 5.0               # don't differentiate across gaps larger than this
+  pr_std_window: 5                      # moving-window size (epochs) for pseudorange std
+  l1_wavelength_m: 0.190293672798365    # GPS L1 carrier wavelength (for PR-rate consistency)
+
+# Output location (gitignored).
+out_dir: data/interim
